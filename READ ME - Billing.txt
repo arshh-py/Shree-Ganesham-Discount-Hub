@@ -21,6 +21,13 @@ SHREE GANESHAM BILLING
    finalized snapshot remains available. After adding bills, finalize again
    and download the updated Excel. Keep Excel files and backups in a safe
    location. The backup includes finalized-day locks and earlier snapshots.
-9. The workbook includes sales and sundry debtors from the billing app.
+9. Discount: enter a rupee amount or a percentage below the items. The slip
+   shows subtotal, discount and final total. Payment must equal the final total.
+10. Recent estimates: Modify opens a saved bill for correction; Update & print
+   keeps its bill number and date. Delete permanently removes the bill. Both
+   update daily sales. If that day is finalized, the app asks to reopen it;
+   finalize it again afterwards to get the corrected Excel. Clicking the bill
+   itself still opens a copy that is saved as a new sale.
+11. The workbook includes sales and sundry debtors from the billing app.
    Receipts, expenses, creditor payments and purchases are not tracked by this
    version and are left blank for manual entry in the exported workbook.
