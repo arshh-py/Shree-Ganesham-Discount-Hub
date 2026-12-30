@@ -1,0 +1,12 @@
+(() => {
+  const panel=document.createElement('section');
+  panel.innerHTML='<h2 style="margin-top:30px">Payment QR</h2><p class="note">Upload your UPI payment QR once. It will appear at the bottom of every printed bill until you change it.</p><img id="qrPreview" alt="Saved payment QR" style="display:none;width:140px;height:140px;object-fit:contain;background:white;padding:5px;border:1px solid #ead8c0;border-radius:8px"><p id="qrStatus" class="note">Loading payment QR...</p><label for="qrFile" class="secondary" style="display:inline-block;cursor:pointer;background:#f8eee1;color:#713a26;border:1px solid #ead8c0;border-radius:9px;padding:11px 18px">Upload / change QR</label><input id="qrFile" type="file" accept="image/png,image/jpeg,image/webp" style="display:none">';
+  document.querySelector('aside').append(panel);
+  const remove=document.createElement('button');remove.type='button';remove.className='danger';remove.textContent='Remove QR';remove.style.marginLeft='8px';panel.append(remove);
+  const input=document.getElementById('qrFile'),preview=document.getElementById('qrPreview'),status=document.getElementById('qrStatus');
+  async function show(){const qr=await appStore.get('settings','paymentQr');if(qr){preview.src=qr.data;preview.style.display='block';status.textContent='QR saved. Check the preview before accepting payments.'}else{preview.removeAttribute('src');preview.style.display='none';status.textContent='No payment QR uploaded yet.'}}
+  remove.addEventListener('click',async()=>{if(!confirm('Remove the saved payment QR from future bills?'))return;try{await appStore.remove('settings','paymentQr');await show();}catch{alert('QR remove nahi hua.')}});
+  input.addEventListener('change',async()=>{const file=input.files[0];if(!file)return;try{if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>2*1024*1024)throw Error('Please choose a PNG, JPG or WebP image under 2 MB.');const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error('Image read nahi hui.'));reader.readAsDataURL(file)});const image=new Image();image.src=data;await image.decode();await appStore.put('settings',{key:'paymentQr',data});await show();}catch(e){alert(e.message||'QR save nahi hua. Purana QR unchanged hai.')}finally{input.value=''}});
+  window.addEventListener('payment-qr-restored',()=>show().catch(()=>status.textContent='QR database unavailable.'));
+  show().catch(()=>status.textContent='QR database unavailable.');
+})();

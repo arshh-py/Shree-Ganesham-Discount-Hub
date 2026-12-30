@@ -1,0 +1,26 @@
+SHREE GANESHAM BILLING
+
+1. Start the software by double-clicking Shree Ganesham Billing.exe.
+2. Keep the installed application folder together; its HTML, JavaScript and
+   background image files are required by the EXE.
+3. Microsoft Edge must be installed. The software opens in an Edge app window.
+4. Bills, products and the payment QR are stored locally in the Edge profile.
+   Export a backup regularly and keep the backup outside this folder/computer.
+   Clearing Edge browsing data can remove the stored data.
+5. If you used a different browser or the in-app browser earlier, export a
+   backup there, then import it in this app window to transfer your data.
+6. In the print dialog choose the thermal printer and matching paper size.
+   Test the QR scan using a physical print before taking payments.
+7. Enter cash, online and udhaar amounts for each bill. Their sum must match
+   the total. Customer name is required for udhaar. Old bills with no saved
+   payment type appear separately in the app as Payment not recorded. Their
+   Excel payment cells remain blank to preserve the original format.
+8. In Daily sales choose the date and click Final day & download Excel. The
+   finalized day is locked against new bills. If needed, choose Reopen
+   finalized day, or confirm reopening when saving a bill. The previous
+   finalized snapshot remains available. After adding bills, finalize again
+   and download the updated Excel. Keep Excel files and backups in a safe
+   location. The backup includes finalized-day locks and earlier snapshots.
+9. The workbook includes sales and sundry debtors from the billing app.
+   Receipts, expenses, creditor payments and purchases are not tracked by this
+   version and are left blank for manual entry in the exported workbook.

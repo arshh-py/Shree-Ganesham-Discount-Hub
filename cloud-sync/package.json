@@ -1,0 +1,7 @@
+{
+  "name": "ganesham-cloud-sync",
+  "private": true,
+  "type": "module",
+  "scripts": {"test": "node --test"},
+  "dependencies": {"firebase": "13.5.1"}
+}
