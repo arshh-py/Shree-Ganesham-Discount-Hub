@@ -5,7 +5,7 @@ using System.Reflection;
 using System.Windows.Forms;
 
 internal static class BillingSetup {
-  static readonly string[] Files = { "Shree Ganesham Billing.exe", "index.html", "database.js", "products.js", "payment-qr.js", "receipt-image.js", "history.js", "jszip.min.js", "JSZIP-LICENSE.txt", "daily-template.js", "daily-report.js", "daily-ui.js", "ganesha-background.png", "READ ME - Billing.txt" };
+  static readonly string[] Files = { "Shree Ganesham Billing.exe", "index.html", "database.js", "products.js", "payment-qr.js", "receipt-image.js", "history.js", "jszip.min.js", "JSZIP-LICENSE.txt", "daily-template.js", "daily-report.js", "daily-ui.js", "bill-tools.js", "khata.js", "reports.js", "ganesha-background.png", "READ ME - Billing.txt" };
   static string EdgePath() {
     string[] roots = { Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData) };
     foreach (string root in roots) { string p=Path.Combine(root,"Microsoft","Edge","Application","msedge.exe"); if(File.Exists(p)) return p; }

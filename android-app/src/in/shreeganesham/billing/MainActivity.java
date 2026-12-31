@@ -58,8 +58,13 @@ public class MainActivity extends Activity {
   private void toast(String message){runOnUiThread(()->Toast.makeText(this,message,Toast.LENGTH_LONG).show());}
   public class Bridge {
     @JavascriptInterface public void printBill(){runOnUiThread(()->{try{PrintManager manager=(PrintManager)getSystemService(PRINT_SERVICE);PrintDocumentAdapter adapter=web.createPrintDocumentAdapter("Shree Ganesham Bill");manager.print("Shree Ganesham Bill",adapter,null);}catch(Exception e){toast("Print service open nahi hui.");}});}
+    @JavascriptInterface public void openWhatsApp(String phone,String text){
+      if(phone==null||text==null||!phone.matches("\\d{0,15}")||text.length()>20000)return;
+      Uri uri=Uri.parse("https://wa.me/"+phone).buildUpon().appendQueryParameter("text",text).build();
+      runOnUiThread(()->{try{startActivity(new Intent(Intent.ACTION_VIEW,uri));}catch(Exception e){toast("WhatsApp nahi khula.");}});
+    }
     @JavascriptInterface public void saveFile(String name,String encoded){
-      try{if(!(name.endsWith(".json")||name.endsWith(".xlsx"))||encoded.length()>20000000)throw new IllegalArgumentException();byte[] data=Base64.decode(encoded,Base64.DEFAULT);runOnUiThread(()->{try{if(pendingBytes!=null){toast("Pehle current file save karein.");return;}pendingBytes=data;Intent intent=new Intent(Intent.ACTION_CREATE_DOCUMENT);intent.addCategory(Intent.CATEGORY_OPENABLE);intent.setType(name.endsWith(".xlsx")?"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet":"application/json");intent.putExtra(Intent.EXTRA_TITLE,name);startActivityForResult(intent,SAVE_FILE);}catch(Exception e){pendingBytes=null;toast("File save window nahi khuli.");}});}catch(Exception e){toast("File prepare nahi hui.");}
+      try{if(!(name.endsWith(".json")||name.endsWith(".xlsx")||name.endsWith(".csv"))||encoded.length()>20000000)throw new IllegalArgumentException();byte[] data=Base64.decode(encoded,Base64.DEFAULT);runOnUiThread(()->{try{if(pendingBytes!=null){toast("Pehle current file save karein.");return;}pendingBytes=data;Intent intent=new Intent(Intent.ACTION_CREATE_DOCUMENT);intent.addCategory(Intent.CATEGORY_OPENABLE);intent.setType(name.endsWith(".xlsx")?"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet":name.endsWith(".csv")?"text/csv":"application/json");intent.putExtra(Intent.EXTRA_TITLE,name);startActivityForResult(intent,SAVE_FILE);}catch(Exception e){pendingBytes=null;toast("File save window nahi khuli.");}});}catch(Exception e){toast("File prepare nahi hui.");}
     }
   }
   @Override protected void onActivityResult(int request,int result,Intent data){super.onActivityResult(request,result,data);
