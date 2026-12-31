@@ -1,6 +1,6 @@
 $ErrorActionPreference='Stop'
 $taskRoot = Split-Path -Parent $PSScriptRoot
-$sdk = Join-Path $taskRoot 'android-sdk'
+$sdk = Join-Path $taskRoot 'android-sdk'; if (!(Test-Path -LiteralPath $sdk) -and $env:ANDROID_HOME) { $sdk = $env:ANDROID_HOME }
 $java = 'C:\Program Files\Java\jdk-26.0.2.1\bin'
 $env:JAVA_HOME = Split-Path -Parent $java
 $env:PATH = "$java;$env:PATH"

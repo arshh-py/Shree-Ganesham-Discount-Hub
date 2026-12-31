@@ -1,0 +1,14 @@
+{
+  "name": "shree-ganesham-billing",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Offline billing software for Shree Ganesham Discount Hub",
+  "scripts": {
+    "test": "node tests/test-history.cjs && node tests/test-discount-edit.cjs && node tests/test-shop-tools.cjs && node tests/test-daily.cjs",
+    "test:mobile": "node android-app/prepare-assets.cjs && node android-app/test-mobile.cjs"
+  },
+  "devDependencies": {
+    "jszip": "^3.10.1",
+    "playwright": "^1.50.0"
+  }
+}

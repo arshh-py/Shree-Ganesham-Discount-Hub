@@ -1,2 +1,17 @@
-
+# Installed or generated; never commit
+node_modules/
+android-sdk/
+android-sdk-user/
 android-commandline-tools.zip
+android-app/build/
+android-app/signing/local-test.keystore
+*.apk.idsig
+*-test.apk
+exact-daily-template.xlsx
+test-daily-output.xlsx
+
+# Shop data must stay out of GitHub
+*.sqlite
+ganesham-*backup*.json
+Sales-*.xlsx
+Sales-*.csv
